@@ -1,0 +1,23 @@
+.note-form {
+  display: flex;
+  width: min(100%, 560px);
+  gap: 10px;
+}
+
+.note-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.create-btn {
+  width: 46px;
+  min-width: 46px;
+  padding: 0;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 420px) {
+  .note-form {
+    gap: 8px;
+  }
+}

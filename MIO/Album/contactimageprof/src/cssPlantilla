@@ -1,0 +1,316 @@
+/* =========================================================
+   PLANTILLA BASE: AZUL CLARO Y BLANCO (NOMBRES EN INGLES)
+   Reutilizable para Header, Paginas, Tarjetas, Formularios y Toggles
+   ========================================================= */
+
+:root {
+  /* Paleta principal */
+  --bg-page: aliceblue;
+  --bg-surface: white;
+  --bg-soft: azure;
+  --bg-hover: lightblue;
+
+  /* Azules de acento y bordes */
+  --primary: steelblue;
+  --primary-dark: royalblue;
+  --primary-light: lightskyblue;
+  --border-color: powderblue;
+
+  /* Textos */
+  --text-main: darkslategray;
+  --text-muted: slategray;
+  --text-on-primary: white;
+
+  /* Estados */
+  --notice-bg: azure;
+  --notice-border: skyblue;
+  --error-bg: lavenderblush;
+  --error-border: lightcoral;
+  --error-text: darkred;
+
+  /* Medidas y bordes */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --transition: 0.2s ease;
+}
+
+/* Reset basico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   HEADER Y NAVEGACION
+   ========================================================= */
+
+.header,
+header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header nav,
+header nav,
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header a,
+header a,
+.nav-link {
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+  font-weight: 500;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.header a:hover,
+header a:hover,
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  text-decoration: none;
+}
+
+.user-greeting {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background-color: var(--bg-soft);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   CONTENEDORES Y TITULOS DE PAGINA
+   ========================================================= */
+
+.page-container {
+  max-width: 980px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+.page-container h1,
+.page-container h2 {
+  margin-top: 0;
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 0.4rem;
+}
+
+.page-container h3 {
+  margin-top: 0;
+  color: var(--text-main);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 1.75rem 0;
+}
+
+/* =========================================================
+   LISTAS Y TARJETAS (POSTS, ALBUMES, USUARIOS, TODOS)
+   ========================================================= */
+
+.post-list,
+.album-list,
+.users-public-list,
+.todo-list,
+.grid-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.post-card,
+.album-card,
+.user-public-card,
+.todo-item,
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+}
+
+.info-group {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-soft);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+}
+
+.info-group p {
+  margin: 0.25rem 0;
+}
+
+/* =========================================================
+   DESPLEGABLES (FOTOS DE ALBUM / COMENTARIOS DE POST)
+   ========================================================= */
+
+.comments-section,
+.photos-section,
+.toggle-panel {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--primary-light);
+  border-radius: var(--radius-sm);
+}
+
+.comment-item,
+.photo-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  margin-top: 0.65rem;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.photo-item img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+/* =========================================================
+   BOTONES Y FORMULARIOS
+   ========================================================= */
+
+button {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+button:hover {
+  background-color: var(--primary-dark);
+}
+
+button.secondary,
+.btn-secondary {
+  background-color: var(--bg-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-light);
+}
+
+button.secondary:hover,
+.btn-secondary:hover {
+  background-color: var(--bg-hover);
+}
+
+form {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 460px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--primary-light);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* =========================================================
+   AVISOS Y ESTADOS (CARGA, ERROR, INVITADO)
+   ========================================================= */
+
+.guest-notice {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background-color: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  border-radius: var(--radius-sm);
+  color: var(--primary-dark);
+}
+
+.loading {
+  max-width: 980px;
+  margin: 2rem auto;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--primary-light);
+  border-radius: var(--radius);
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+.error {
+  max-width: 980px;
+  margin: 2rem auto;
+  padding: 1rem 1.25rem;
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius);
+  color: var(--error-text);
+  font-weight: 500;
+}

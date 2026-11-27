@@ -1,0 +1,29 @@
+.page-container form {
+  display: grid;
+  width: min(100%, 440px);
+  gap: 14px;
+}
+
+.page-container:has(form) {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.page-container:has(form) button {
+  justify-self: start;
+}
+
+.page-container > p {
+  margin-bottom: 12px;
+  color: var(--color-muted);
+}
+
+.page-container > p strong {
+  display: inline-block;
+  min-width: 72px;
+  color: var(--color-heading);
+}
+
+.page-container > button {
+  margin-top: 12px;
+}

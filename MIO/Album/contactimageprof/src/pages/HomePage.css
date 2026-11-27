@@ -1,0 +1,40 @@
+.page-container:has(.guest-banner),
+.page-container:has(.user-banner) {
+  padding-block: clamp(36px, 7vw, 72px);
+  text-align: center;
+}
+
+.guest-banner,
+.user-banner {
+  width: min(100%, 620px);
+  margin: 28px auto 0;
+  padding: 22px 24px;
+  border: 1px solid #d5e4f2;
+  border-radius: 12px;
+  background: #f3f7fb;
+}
+
+.guest-banner p,
+.user-banner p {
+  margin-bottom: 14px;
+}
+
+.guest-banner a,
+.user-banner a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.guest-banner a:hover,
+.user-banner a:hover {
+  background: var(--color-primary-hover);
+}
